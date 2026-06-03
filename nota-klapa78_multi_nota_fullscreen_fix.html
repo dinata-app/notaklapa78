@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nota Penjualan – Aneka Klapa78</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #e8f5f0;
+    min-height: 100vh;
+    padding:4px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width:100vw;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,.12);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0d3d35 0%, #135c4e 60%, #1a7a66 100%);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-circle {
+    width: 52px; height: 52px;
+    background: #1faa8a;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  .header-title h1 {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: .5px;
+    line-height: 1.1;
+  }
+  .header-title span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5effd8;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .date-badge {
+    background: #1c1c1e;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .date-badge .cal-icon { font-size: 16px; }
+
+  /* ── PEMBELI STRIP ── */
+  .pembeli-strip {
+    background: linear-gradient(135deg, #0a2e28 0%, #0f4a3e 100%);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .pembeli-label {
+    color: #5effd8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pembeli-input {
+    flex: 1;
+    background: rgba(255,255,255,.1);
+    border: 1.5px solid rgba(255,255,255,.18);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size:12px;
+    font-weight: 700;
+    color: #fff;
+    outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  .pembeli-input::placeholder { color: rgba(255,255,255,.35); }
+  .pembeli-input:focus {
+    border-color: #5effd8;
+    background: rgba(255,255,255,.15);
+  }
+
+  /* ── TABLE AREA ── */
+  .table-area {padding:10px 4px 0; overflow-x:hidden;}
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0 5px; }
+
+  /* head */
+  thead tr th {
+    background: #1a7a66;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  thead tr th:first-child { border-radius: 10px 0 0 10px; }
+  thead tr th:last-child  { border-radius: 0 10px 10px 0; }
+
+  thead th .th-inner {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  thead th .th-icon { font-size: 14px; }
+
+  /* body */
+  tbody tr td {
+    padding: 3px 3px;
+    vertical-align: middle;
+  }
+
+  input[type="number"], input[type="text"] {
+    width: 100%;
+    border: 1.5px solid #d5e8e2;
+    border-radius: 8px;
+    padding:7px 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size:12px;
+    font-weight: 600;
+    color: #1a3a33;
+    background: #fff;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input:focus {
+    border-color: #1a7a66;
+    box-shadow: 0 0 0 3px rgba(26,122,102,.12);
+  }
+
+  /* harga prefix */
+  .harga-wrap {
+    position: relative;
+  }
+  .harga-wrap .rp-prefix {
+    position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+    font-size: 12px; font-weight: 700; color: #888; pointer-events: none;
+    z-index: 1;
+  }
+  .harga-wrap input { padding-left: 26px; }
+
+  /* jumlah cell */
+  .jumlah-cell {
+    background: #edf7f4;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size:12px;
+    font-weight: 700;
+    color: #0d5c4a;
+    text-align: right;
+    min-width: 90px;
+    white-space: nowrap;
+    border: 1.5px solid #c8e8df;
+  }
+
+  /* ── TOTAL ROW ── */
+  .total-row {
+    background: #f0faf7;
+    margin: 8px 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid #c0e8de;
+  }
+  .total-label {
+    font-size: 16px;
+    font-weight: 900;
+    color: #0d3d35;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .total-value {
+    background: #1a7a66;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 10px 22px;
+    border-radius: 10px;
+    min-width: 150px;
+    text-align: center;
+    letter-spacing: .5px;
+    box-shadow: 0 3px 10px rgba(26,122,102,.35);
+    transition: background .2s;
+  }
+  .total-value.bump {
+    background: #0d5c4a;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 14px 14px;
+  }
+  .btn {
+    border: none; cursor: pointer;
+    border-radius: 10px;
+    padding: 11px 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    transition: filter .15s, transform .1s, box-shadow .15s;
+    box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  }
+  .btn:hover  { filter: brightness(1.08); }
+  .btn:active { transform: scale(.97); }
+  .btn .btn-icon { font-size: 14px; }
+
+  .btn-add    { background: #16b87a; color: #fff; }
+  .btn-save   { background: #2563eb; color: #fff; }
+  .btn-print  { background: #7c3aed; color: #fff; }
+  .btn-clear  { background: #dc2626; color: #fff; }
+
+  /* ── KETERANGAN ── */
+  .info-box {
+    margin: 0 14px 14px;
+    background: #f0faf7;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1.5px solid #c0e8de;
+  }
+  .info-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #1a7a66; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .info-text strong { font-size:12px; font-weight: 800; color: #0d3d35; display: block; margin-bottom: 2px; }
+  .info-text p { font-size: 12px; color: #4a7a6a; line-height: 1.4; }
+
+  /* ── SIMPAN FOTO ── */
+  .foto-box {
+    margin: 0 14px 14px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    border: 2px solid #e0ede9;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .foto-left { display: flex; align-items: center; gap: 12px; }
+  .foto-icon-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #0d3d35;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .foto-text strong { font-size:12px; font-weight: 800; color: #0d3d35; }
+  .foto-text p { font-size: 11px; color: #7a9a90; }
+  .btn-foto {
+    background: #1a7a66;
+    color: #fff;
+    border: none; cursor: pointer;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 3px 10px rgba(26,122,102,.3);
+    transition: filter .15s, transform .1s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-foto:hover  { filter: brightness(1.1); }
+  .btn-foto:active { transform: scale(.97); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 10px 14px 18px;
+    font-size:12px;
+    color: #6b9e8e;
+    font-weight: 600;
+  }
+  .footer span { color: #e74c3c; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .btn-row, .info-box, .foto-box, .footer { display: none !important; }
+    .card { box-shadow: none; }
+    .wrapper { max-width: 100%; }
+    input { border: 1px solid #ccc !important; }
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
+    background: #0d3d35; color: #fff;
+    padding: 12px 24px; border-radius: 30px;
+    font-size:12px; font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    transition: transform .3s, opacity .3s;
+    opacity: 0; z-index: 9999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* col widths */
+  .col-banyak { width: 58px; }
+  .col-nama   { width: auto; }
+  .col-harga  { width: 92px; }
+  .col-jumlah { width: 86px; }
+
+@media(max-width:700px){
+ body{padding:0;background:#e8f5f0;}
+ .card{border-radius:0;min-height:100vh}
+ .header{padding:14px 12px}
+ .pembeli-strip{padding:10px 12px}
+ table{table-layout:fixed}
+ .jumlah-cell{min-width:auto;padding:8px 4px;font-size:11px}
+ .total-row{margin:8px;padding:10px}
+ .btn-row{padding:10px;gap:6px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+<div class="card" id="nota-card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-circle">🥥</div>
+      <div class="header-title">
+        <h1>ANEKA KLAPA78</h1>
+        <span>Nota Penjualan</span>
+      </div>
+    </div>
+    <div class="date-badge">
+      <span class="cal-icon">📅</span>
+      <span id="tanggal-display"></span>
+    </div>
+  </div>
+
+  <!-- NAMA PEMBELI -->
+  <div class="pembeli-strip">
+    <span class="pembeli-label">👤 Nama Pembeli</span>
+    <input type="text" class="pembeli-input" id="nama-pembeli"
+      placeholder="Ketik nama pembeli..."
+      oninput="simpanLokal()"
+    >
+  </div>
+
+  <div style="padding:12px 14px 0"><div id="notaNav" style="display:flex;gap:8px;overflow:auto"></div><button onclick="tambahNotaBaru()" style="margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;background:#0d5c4a;color:#fff;font-weight:800">＋ TAMBAH NOTA BARU</button></div>
+<!-- TABLE -->
+  <div class="table-area">
+    <table id="nota-table">
+      <thead>
+        <tr>
+          <th class="col-banyak"><div class="th-inner"><span class="th-icon">🛒</span> Banyak</div></th>
+          <th class="col-nama"><div class="th-inner"><span class="th-icon">🏷️</span> Nama Barang</div></th>
+          <th class="col-harga"><div class="th-inner"><span class="th-icon">💰</span> Harga</div></th>
+          <th class="col-jumlah"><div class="th-inner"><span class="th-icon">🧮</span> Jumlah</div></th>
+        </tr>
+      </thead>
+      <tbody id="nota-body">
+        <!-- rows injected by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TOTAL -->
+  <div class="total-row">
+    <span class="total-label">Total</span>
+    <div class="total-value" id="total-display">Rp 0</div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="btn-row">
+    <button class="btn btn-add"   onclick="tambahBaris()"><span class="btn-icon">➕</span> Tambah Baris</button>
+    <button class="btn btn-save"  onclick="simpanNota()"><span class="btn-icon">💾</span> Simpan Nota</button>
+    <button class="btn btn-print" onclick="cetakNota()"><span class="btn-icon">🖨️</span> Cetak / PDF</button>
+    <button class="btn btn-clear" onclick="hapusSemua()"><span class="btn-icon">🗑️</span> Hapus Semua</button>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-box">
+    <div class="info-icon">ℹ</div>
+    <div class="info-text">
+      <strong>Keterangan</strong>
+      <p>Isi kolom Banyak, Nama Barang, dan Harga. Jumlah akan dihitung otomatis.</p>
+    </div>
+  </div>
+
+  <!-- SIMPAN FOTO -->
+  <div class="foto-box">
+    <div class="foto-left">
+      <div class="foto-icon-circle">📷</div>
+      <div class="foto-text">
+        <strong>SIMPAN FOTO NOTA</strong>
+        <p>Simpan nota sebagai gambar untuk dibagikan.</p>
+      </div>
+    </div>
+    <button class="btn-foto" onclick="simpanFoto()">📷 SIMPAN FOTO</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">Terima kasih atas kepercayaan Anda <span>♥</span></div>
+
+</div><!-- /card -->
+</div><!-- /wrapper -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATE ──
+function formatTanggal(d) {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = months[d.getMonth()];
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${dd}-${mm}-${yy}`;
+}
+document.getElementById('tanggal-display').textContent = formatTanggal(new Date());
+
+// ── FORMAT RUPIAH ──
+function formatRp(n) {
+  if (!n || isNaN(n)) return 'Rp 0';
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+// ── ROWS ──
+const JUMLAH_BARIS_AWAL = 4;
+const DATA_VERSION = 'v2'; // bump ini kalau mau reset localStorage lagi
+let rows = [];
+
+function buatBaris(id) {
+  return { id, banyak: '', nama: '', harga: '', jumlah: 0 };
+}
+
+function renderTable() {
+  const tbody = document.getElementById('nota-body');
+  tbody.innerHTML = '';
+  rows.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="col-banyak">
+        <input type="number" min="0" placeholder="0"
+          value="${row.banyak}"
+          oninput="updateRow(${i},'banyak',this.value)"
+        >
+      </td>
+      <td class="col-nama">
+        <input type="text" placeholder=""
+          value="${row.nama}"
+          style="text-transform:uppercase"
+          oninput="updateRow(${i},'nama',this.value.toUpperCase());this.value=this.value.toUpperCase()"
+        >
+      </td>
+      <td class="col-harga">
+        <div class="harga-wrap">
+          <span class="rp-prefix">Rp</span>
+          <input type="number" min="0" placeholder="0"
+            value="${row.harga}"
+            oninput="updateRow(${i},'harga',this.value)"
+          >
+        </div>
+      </td>
+      <td class="col-jumlah">
+        <div class="jumlah-cell" id="jumlah-${i}">${row.jumlah > 0 ? formatRp(row.jumlah) : ''}</div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+  hitungTotal();
+}
+
+function updateRow(i, field, val) {
+  rows[i][field] = val;
+  const b = parseFloat(rows[i].banyak) || 0;
+  const h = parseFloat(rows[i].harga)  || 0;
+  rows[i].jumlah = b * h;
+  const cell = document.getElementById(`jumlah-${i}`);
+  if (cell) cell.textContent = rows[i].jumlah > 0 ? formatRp(rows[i].jumlah) : '';
+  hitungTotal();
+  simpanLokal();
+}
+
+function hitungTotal() {
+  const total = rows.reduce((s, r) => s + (r.jumlah || 0), 0);
+  const el = document.getElementById('total-display');
+  el.textContent = formatRp(total);
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 300);
+}
+
+// ── ACTIONS ──
+function tambahBaris() {
+  rows.push(buatBaris(Date.now()));
+  renderTable();
+  showToast('Baris ditambahkan ✓');
+}
+
+function hapusSemua() {
+  if (!confirm('Hapus semua data nota?')) return;
+  rows = Array.from({length: JUMLAH_BARIS_AWAL}, (_, i) => buatBaris(i));
+  const el = document.getElementById('nama-pembeli');
+  if (el) el.value = '';
+  renderTable();
+  localStorage.removeItem('nota_klapa78_v2');
+  showToast('Nota dikosongkan 🗑️');
+}
+
+function cetakNota() {
+  window.print();
+}
+
+function simpanNota() {
+  simpanLokal();
+  showToast('Nota tersimpan 💾');
+}
+
+function simpanLokal() {
+  const pembeli = document.getElementById('nama-pembeli')?.value || '';
+  localStorage.setItem('nota_klapa78_v2', JSON.stringify({ rows, pembeli }));
+}
+
+function muatLokal() {
+  // bersihkan key lama
+  localStorage.removeItem('nota_klapa78');
+  const saved = localStorage.getItem('nota_klapa78_v2');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      const rowData = Array.isArray(parsed) ? parsed : parsed.rows;
+      if (Array.isArray(rowData) && rowData.length > 0) {
+        rows = rowData.map(r => {
+          const b = parseFloat(r.banyak) || 0;
+          const h = parseFloat(r.harga)  || 0;
+          return { ...r, jumlah: b * h };
+        });
+        if (!Array.isArray(parsed) && parsed.pembeli) {
+          setTimeout(() => {
+            const el = document.getElementById('nama-pembeli');
+            if (el) el.value = parsed.pembeli;
+          }, 0);
+        }
+        return true;
+      }
+    } catch(e) {}
+  }
+  return false;
+}
+
+function simpanFoto() {
+  showToast('Menyiapkan gambar...');
+  const btnRow   = document.querySelector('.btn-row');
+  const infoBox  = document.querySelector('.info-box');
+  const fotoBox  = document.querySelector('.foto-box');
+  const footer   = document.querySelector('.footer');
+  [btnRow, infoBox, fotoBox, footer].forEach(el => el.style.display='none');
+
+  html2canvas(document.getElementById('nota-card'), {
+    scale: 2,
+    backgroundColor: '#ffffff',
+    useCORS: true,
+    logging: false
+  }).then(canvas => {
+    [btnRow, infoBox, fotoBox, footer].forEach(el => el.style.display='');
+    const a = document.createElement('a');
+    a.download = `nota-klapa78-${formatTanggal(new Date())}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    showToast('Foto nota tersimpan 📷');
+  }).catch(() => {
+    [btnRow, infoBox, fotoBox, footer].forEach(el => el.style.display='');
+    showToast('Gagal menyimpan foto ⚠️');
+  });
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+
+// MULTI NOTA
+let semuaNota=[]; let currentNota=0;
+function saveCurrentNotaState(){
+ const pembeli=document.getElementById('nama-pembeli').value||'';
+ semuaNota[currentNota]={rows:JSON.parse(JSON.stringify(rows)),pembeli};
+ localStorage.setItem('nota_multi_klapa78',JSON.stringify(semuaNota));
+}
+function renderNav(){
+ const nav=document.getElementById('notaNav'); nav.innerHTML='';
+ semuaNota.forEach((x,i)=>{
+  const b=document.createElement('button');
+  b.innerText='NOTA '+(i+1);
+  b.style='padding:8px 14px;border:none;border-radius:8px;font-weight:800;white-space:nowrap;'+(i===currentNota?'background:#1a7a66;color:#fff':'background:#e8f5f0');
+  b.onclick=()=>loadNota(i);
+  nav.appendChild(b);
+ });
+}
+function loadNota(i){
+ saveCurrentNotaState();
+ currentNota=i;
+ rows=JSON.parse(JSON.stringify(semuaNota[i].rows||[]));
+ document.getElementById('nama-pembeli').value=semuaNota[i].pembeli||'';
+ renderTable();
+ renderNav();
+}
+function tambahNotaBaru(){
+ saveCurrentNotaState();
+ semuaNota.push({pembeli:'',rows:Array.from({length:4},(_,k)=>buatBaris(Date.now()+k))});
+ currentNota=semuaNota.length-1;
+ loadNota(currentNota);
+ showToast('Nota baru dibuat ✓');
+}
+const oldUpdate=updateRow;
+updateRow=function(i,f,v){oldUpdate(i,f,v); saveCurrentNotaState();}
+const oldSave=simpanLokal;
+simpanLokal=function(){oldSave(); saveCurrentNotaState();}
+window.addEventListener('load',()=>{
+ try{semuaNota=JSON.parse(localStorage.getItem('nota_multi_klapa78')||'[]')}catch(e){}
+ if(!semuaNota.length){semuaNota=[{pembeli:'',rows:JSON.parse(JSON.stringify(rows))}]}
+ renderNav();
+});
+
+// ── INIT ──
+if (!muatLokal()) {
+  rows = Array.from({length: JUMLAH_BARIS_AWAL}, (_, i) => buatBaris(i));
+}
+renderTable();
+</script>
+</body>
+</html>
